@@ -1,1 +1,1 @@
-I am a full-time NumPy developer. This is where I share my thoughts and document my progress (or lack thereof).
+I am a full-time NumPy developer. This is where I share my thoughts and document my progress (or lack thereof). On the right side there is a list of the information available here. Please suggest improvements or share your thoughts - how am I doing?
