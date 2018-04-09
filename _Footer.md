@@ -1,0 +1,1 @@
+Thanks to [BIDS](https://bids.berkeley.edu/) and their funders for allowing me this opportunity
