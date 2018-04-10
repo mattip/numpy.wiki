@@ -1,1 +1,1 @@
-Thanks to [BIDS](https://bids.berkeley.edu/) and their funders for allowing me this opportunity
+Thanks to the Moore and Sloan Foundations and [BIDS](https://bids.berkeley.edu/) for allowing me this opportunity
