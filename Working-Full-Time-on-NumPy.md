@@ -2,6 +2,13 @@ Progress on NumPy
 =================
 I must be the luckiest person in the world. I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
 
+April 18, 2018
+==============
+
+The doc changes were merged, now visible at [devdocs](http://www.numpy.org/devdocs/index.html). Also the link on [scipy](https://docs.scipy.org/doc/) will be updated to point to that link [soon](https://github.com/scipy/docs.scipy.org/pull/14). I am now following the https://github.com/numpy/numpy firehose of changes to the repo (pull requests, issues). It is awe-inspiring to see the level of dedication from the volunteers.  I have started sifting through old pull requests and issues, trying to find low-hanging fruit. 
+
+In a conversation about the new [quantile function](https://github.com/numpy/numpy/pull/10199) that close to ready for merging, I peeked at the rendering of the [percentile function](http://www.numpy.org/devdocs/reference/generated/numpy.percentile.html#numpy.percentile) and noticed a few formatting problems, which sent me down the documentation site rabbit hole again. A new [pull request](https://github.com/numpy/numpy/pull/10921) to fix some quirks in rendering and reduce the number of sphinx warnings was born. There are many warnings about "toctree contains reference to nonexisting document", it seems something is not quite right with the [autoclass template](https://raw.githubusercontent.com/numpy/numpy/master/doc/source/_templates/autosummary/class.rst) even though it is the same one used by scipy. 
+
 April 16, 2018
 ==============
 
