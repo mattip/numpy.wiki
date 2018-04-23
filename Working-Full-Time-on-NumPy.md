@@ -1,6 +1,15 @@
 Progress on NumPy
 =================
-I must be the luckiest person in the world. I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
+I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
+
+April 23, 2018
+==============
+
+I looked more at the [implement-nep-0015](https://github.com/numpy/numpy/pull/10915) branch, trying to understand why it segfaults on CPython3. I found the best way to debug was to run `CFLAGS='-O0 -g' pip install -e . --upgrade` in a virtualenv, then `gdb --args python -c "import numpy as np"`. When things are a bit further along, `CFLAGS='-O0 -g' python runtests.py -t file_that_segfaults` is also effective. 
+
+Along the way, I tried diving into the ufunc mechanism, in preperation for tackling [matmul and ufuncs](https://github.com/numpy/numpy/issues/9028).
+
+It is annoying that sometimes when running `runtests.py`, the tests all pass but then CircleCI fails since there was a warning during the `build_ext` compilation. I took a look at using `CFLAGS=-Werror` but there are many warnings during the configuration stage. I [fixed some](https://github.com/mattip/numpy/tree/reduce-config-warnings), by making the distutils.command.config tool even more complicated, it seems it will turn into a new `autoconfig` utility so I will try a different approach.
 
 April 18, 2018
 ==============
