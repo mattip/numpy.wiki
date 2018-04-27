@@ -2,6 +2,18 @@ Progress on NumPy
 =================
 I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
 
+April 25, 2019
+==============
+
+Jupyter has a nice repo for long term planning, perhaps we should do something like that. Continued working on the nep 0015 refactor, triaging, and tweaking documentation. The nep refactor now achieves the major aims, now need to think about further refactoring `_import_array` and _import_umath`.
+
+Looking at the matmul and __array_ufunc__ issue, it seems there was some work done in PR #5015 that might be applicable. I rebased that to master, and am thinking how the extra data info without changing the size of PyUFuncObject.
+
+April 24, 2018
+==============
+
+We tried an "Office Hours" meeting, about 7 people showed up for a one hour conversation that ranged from details about how to close duplicate issues on the issue tracker to how to manage the project and how to create a roadmap for NumPy (the one on this [wiki](Numpy-Project-outline-(rough-guide,-suggestions-welcome)) is just for my work). I am working on a summary that will be sent to the NumPy dev mailing list. 
+
 April 23, 2018
 ==============
 
