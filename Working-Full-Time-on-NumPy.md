@@ -2,6 +2,13 @@ Progress on NumPy
 =================
 I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
 
+April 30, 2019
+==============
+
+Diving deep into parsing [generalized ufunc signatures](http://www.numpy.org/devdocs/reference/c-api.generalized-ufuncs.html?highlight=generalized#details-of-signature). I think I have to add a new field to the `PyUFuncObject`, I spent some time considering adding options to existing fields (like making them negative to represent flexible dimensions). The general idea is to allow signatures like `(n?, k), (k, m?) -> (n?, m?)`, the question mark means "it is OK if that dimension is missing in the input/output". This would enable `matmul` to become a generic ufunc, handling `(k),(k,m)->(m)`, `(n,k),(k,m)->(n,m)`, `(k),(k)->()` and `(n,k),(k)->(n)` operations (`vecmat`, `matmat`, `vecvec`, `matvec` respectively). I am also completing an old pull request for fixed dimensions, like `(3),(3)->()` which would allow `func(shape(4,3), shape(3,)) -> shape(4)` ufuncs. What would `(3?), (3?) -> ()` mean? In the end I rejected this, let's keep it simple. Progress can be viewed here https://github.com/mattip/numpy/tree/expand-gufunc-signature
+
+I also took a look at the `numpydoc` [repo](https://github.com/numpy/numpydoc) which has a number of issues and open pull requests, and also spent some time with the wonderful [tool to show compiled assembler](https://godbolt.org/g/Ydb9YZ) mentioned in [issue #10370](https://github.com/numpy/numpy/issues/10370)
+
 April 25, 2019
 ==============
 
