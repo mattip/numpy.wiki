@@ -2,6 +2,28 @@ Progress on NumPy
 =================
 I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
 
+May 1, 2019
+===========
+
+As an alternative to modifying ufunc signatures, there is a suggestion to try to wrap the `__array_ufunc__` override mechanism in a function decorator. So today I worked through what that means. In each of the methods of `numpy.ufunc` in `umath/ufunc_object.c` (`__call__`, `reduce`, `accumulate`, `reduceat`, `outer`, and `at`) there is a call to `PyUFunc_CheckOverride`. If it returns a value, this is called instead of the ufunc. OK, so maybe if I could create a ufunc object that wraps a python function, my work could be done. So I tried to make a wrapper out of `numpy.frompyfunc`. 
+
+Along the way I noticed its implementation is a copy-paste from somewhere else, so I refactored out the duplicated code in favor of calling `PyUFunc_FromFuncAndData`. 
+
+Unfortunately, this path is not applicable since `frompyfunc` does not accept a signature and `matmul` definitely needs a signature, the default is `(n),(n)->(n)`. Even if we extended `frompyfunc` to accept a signature, we would be back where we started, that is needing to extend gufunc for a number of signatures.
+
+Hmm, I could create another class, much like numpy.ufunc:
+```
+    def __init__(self, func):
+        self.func = func
+    def __call__(self, *args, **kwargs):
+        # the c call is a bit different
+        result = PyUFunc_CheckOverride(self.func, "__call__", args, kwargs)
+        if result:
+           return result
+        return self.func(*args, **kwargs)
+``` 
+Then perhaps this class would be suitable as a wrapper ...
+
 April 30, 2019
 ==============
 
