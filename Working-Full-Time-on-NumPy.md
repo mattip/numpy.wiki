@@ -2,6 +2,14 @@ Progress on NumPy
 =================
 I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
 
+May 4, 2018
+===========
+
+In addition to triaging and cleaning up other pull requests, I have been spending the last few days around two issues:
+- creating a decorator class in C that can wrap a "ufunc-like" class method (looking at you, `matmul`) and apply the `__array_ufunc__` resolution machinery, which is what I described below
+- working through a solution to optimizer compiler's reordering of operations involving SSE calls, [issue 10370](https://github.com/numpy/numpy/issues/10370). It took quite a lot of digging to come up with a ["solution"](https://github.com/numpy/numpy/pull/11036) that hopefully works on all compilers, at least it works on gcc and clang.
+It turns out using floating point error handling is non-trivial.
+
 May 1, 2019
 ===========
 
