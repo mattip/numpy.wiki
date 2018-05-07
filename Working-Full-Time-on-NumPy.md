@@ -2,6 +2,13 @@ Progress on NumPy
 =================
 I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
 
+May 7. 2018
+===========
+
+Still working through the two issues from May 4. I have learned how hard it is to create a decorator class in C, compared to the 4 lines in python. The main problem is how to move between a c function pointer to a PyMethodObject. I ended up writing the actual decorator in python, and calling that from C. It seems to work, at least enough to get some feedback whether this is the direction the solution will take.
+
+The SSE optimization work around now is green on the buildbots, after much back and forth between the different compiler quirks.
+
 May 4, 2018
 ===========
 
