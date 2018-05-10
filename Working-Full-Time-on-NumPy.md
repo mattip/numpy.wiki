@@ -21,6 +21,7 @@ $python
 >>> plt.imshow(wc, interpolation='bilinear'); plt.show()
 ```
 ![word cloud](https://user-images.githubusercontent.com/823911/39864619-de4ec860-5452-11e8-9ebd-b9b8b38b8818.png)
+
 hmm, not very helpful. Maybe someone can improve on my word clould skills?
 
 May 9, 2018
