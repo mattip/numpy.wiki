@@ -2,6 +2,27 @@ Progress on NumPy
 =================
 I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
 
+May 10, 2018
+============
+
+An idea - maybe we can triage issues by using a word cloud to find out what are the major numpy pain points?
+```
+$pip install wordcloud, pygithub
+$python
+>>> import github, matplotlib.plot as plt
+>>> from wordcloud import WordCloud, STOPWORDS
+>>> gh = github.GitHub("access_token")
+>>> repo = gh.get_organization('numpy').get_repo('numpy')
+>>> issues = repo.get_issues(state='open')
+>>> txts = [xx.body for xx in issues] # slow, actually queries GH for each issue
+>>> stopwords = set(STOPWORDS)
+>>> stopwords.update(('Oj', '-Oj', 'return', 'python', 'numpy', 'py', 'line', 'package', 'use', 'using', 'array', 'np'))
+>>> wc = wordcloud.WordCloud(background_color="white", stopwords=stopwords).generate(' '.join([xx for xx in txts if xx]))
+>>> plt.imshow(wc, interpolation='bilinear'); plt.show()
+```
+
+hmm, not very helpful. Maybe someone can improve on my word clould skills?
+
 May 9, 2018
 ===========
 
