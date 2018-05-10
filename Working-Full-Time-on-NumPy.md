@@ -20,7 +20,7 @@ $python
 >>> wc = wordcloud.WordCloud(background_color="white", stopwords=stopwords).generate(' '.join([xx for xx in txts if xx]))
 >>> plt.imshow(wc, interpolation='bilinear'); plt.show()
 ```
-![word clound](wiki/images/wordcloud.png)
+[word cloud](wiki/images/wordcloud.png)
 hmm, not very helpful. Maybe someone can improve on my word clould skills?
 
 May 9, 2018
