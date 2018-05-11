@@ -5,7 +5,21 @@ I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy ful
 May 11, 2018
 ============
 
-Started digging in to the history of the `matmul` and friends. The `@` operator is routed through `array_matrix_multiply` to `array_matmul` which uses `PyArray_EinsteinSum` for true matrix multiplication or `cblas_matrixproduct` for inner product. However `np.dot` is routed to `array_dot` which uses `PyArray_MatrixProduct2`, which also tries to use `cblas_matrixproduct`. Rather than using `PyArray_EinsteinSum` it loops over `dtype->funcdot`, probably to overcome issues of stacked sequences of arrays. It seems we should try to unify these different interfaces under the `ufunc` umbrella somehow.
+Started digging in to the history of the `matmul` and friends. The `@` operator is routed through `array_matrix_multiply` to `np.matmul`, which is implemented as `array_matmul` which uses `PyArray_EinsteinSum` for true matrix multiplication or `cblas_matrixproduct` for inner product. 
+
+However `np.dot` is routed to `array_dot` which uses `PyArray_MatrixProduct2`, which also tries to use `cblas_matrixproduct`. Rather than using `PyArray_EinsteinSum` it loops over `dtype->funcdot`. It seems we should try to unify these different interfaces under the `ufunc` umbrella somehow.
+
+Also, `PyArray_EinsteinSum` itself (exposed to python as `np.c_einsum`, partially reimplemented in python as `np.einsum`) seems to reimplement something resembling ufunc.  Einsum has its own signature that uses a different syntax from ufuncs. Maybe the whole einsum mechanism should be overhauled to use ufuncs?
+
+Searching for `einsum` and `ufunc` in issues lead me to a few discussions
+- [using ufuncs everywhere](https://github.com/numpy/numpy/issues/4164), which is very similar to this summary
+- [deprecating dot](https://github.com/numpy/numpy/issues/5859) which turned out to be controversial.
+
+Going even further down this rabbit hole, it seems 
+- `einsum` is found in 28 [open issues/pull requests](https://github.com/numpy/numpy/issues?q=is%3Aissue+einsum+is%3Aopen)
+- `dot` is found in 71 [open issues/pull requests](https://github.com/numpy/numpy/issues?utf8=%E2%9C%93&q=is%3Aissue+dot+is%3Aopen+)
+
+Some of these are performance, some bugs, some documentation.
 
 May 10, 2018
 ============
