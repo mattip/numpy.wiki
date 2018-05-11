@@ -2,6 +2,11 @@ Progress on NumPy
 =================
 I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
 
+May 11, 2018
+============
+
+Started digging in to the history of the `matmul` and friends. The `@` operator is routed through `array_matrix_multiply` to `array_matmul` which uses `PyArray_EinsteinSum` for true matrix multiplication or `cblas_matrixproduct` for inner product. However `np.dot` is routed to `array_dot` which uses `PyArray_MatrixProduct2`, which also tries to use `cblas_matrixproduct`. Rather than using `PyArray_EinsteinSum` it loops over `dtype->funcdot`, probably to overcome issues of stacked sequences of arrays. It seems we should try to unify these different interfaces under the `ufunc` umbrella somehow.
+
 May 10, 2018
 ============
 
