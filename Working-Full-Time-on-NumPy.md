@@ -2,6 +2,17 @@ Progress on NumPy
 =================
 I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
 
+May 22, 2018
+============
+
+I am now located at BIDS for the summer, it took a little while to transition and settle in. In the meantime, I have completed a prototype [`matmul` implementation as a `ufunc`](https://github.com/numpy/numpy/pull/11133). So now there are two competing ideas: either 
+
+- wrap `matmul` with a `wrapped_ufunc` decorator that allows the `__array_ufunc__` mechanism to delegate to `ndarray` subclasses, and/or 
+- expand the core signature of `gufunc`s to allow `?`, break `PyUFuncObject` binary compatibility, and convert `matmul` to a true `ufunc`.
+
+
+Which do you prefer?
+
 May 11, 2018
 ============
 
