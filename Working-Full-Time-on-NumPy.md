@@ -2,6 +2,21 @@ Progress on NumPy
 =================
 I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
 
+May 25, 2018
+============
+
+We had a very nice two-day NumPy sprint at BIDS, with about 8 participants. Among the highlights:
+
+- We drafted a very rough proposal for a NumPy "roadmap", which tries to sketch out the scope of the NumPy project, what are the enhancements we would like to see (including soft tagets like "a larger dev community"), and what tasks the maintainers should be doing. We will post the draft for comment soon, and hope to discuss it at the NumPy BOF at SciPy2018 in Austin TX.
+- We made progress toward understanding what a duck-array is, and how it might be implemented. Stay tuned for the NEP proposal and a prototype implementation.
+- We hammered out some issues better solved with many eyes, for instance it seems the CI is now pulling in pytest-3.6 which seems to have exposed an issue in one of the refcount tests.
+- We seem to have reached a concenus, based on the mailing list and github responses, prefering making `matmul` a full ufunc rather than creating a ufunc_wrapper decorator function.
+- No-one opposed merging umath and multiarray modules into one, so I will continue to work on that in the coming weeks.
+- Social interaction between people who rarely meet.
+- Progress toward releasing v1.15.0
+
+Thanks to all who made the effort!
+
 May 22, 2018
 ============
 
