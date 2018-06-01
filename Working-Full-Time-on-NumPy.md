@@ -2,6 +2,11 @@ Progress on NumPy
 =================
 I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
 
+June 1, 2018
+============
+
+This week there was a large group of people at BIDS sprinting on a number of packages central to the data science core. It was nice to meet them and hear how they view NumPy within their projects. Spent most of the week triaging, formalizing a few NEPs, and pushing the ufunc signature expansion.
+
 May 25, 2018
 ============
 
