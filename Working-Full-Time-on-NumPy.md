@@ -2,6 +2,11 @@ Progress on NumPy
 =================
 I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
 
+June 6, 2018
+============
+
+The [matmul as a ufunc]() pull request is starting to come together. I created loops for all the supported types, and am now trying to optimise. So before linking the implementation of `matmul` to that of `dot`, I set up a little [[comparison|Comparing a matmul as a ufunc, einsum and dot]] of matmul (as a ufunc) dot, and einsum.
+
 June 1, 2018
 ============
 
