@@ -5,7 +5,7 @@ I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy ful
 June 6, 2018
 ============
 
-The [matmul as a ufunc]() pull request is starting to come together. I created loops for all the supported types, and am now trying to optimise. So before linking the implementation of `matmul` to that of `dot`, I set up a little [[comparison|Comparing a matmul as a ufunc, einsum and dot]] of matmul (as a ufunc) dot, and einsum.
+The [matmul as a ufunc](https://github.com/numpy/numpy/pull/11133) pull request is starting to come together. I created loops for all the supported types, and am now trying to optimise. So before linking the implementation of `matmul` to that of `dot`, I set up a little [[comparison|Comparing matmul as a ufunc, einsum and dot]] of matmul (as a ufunc) dot, and einsum.
 
 June 1, 2018
 ============
