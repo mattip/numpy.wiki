@@ -2,6 +2,13 @@ Progress on NumPy
 =================
 I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
 
+June 21, 2018
+=============
+
+Still plugging away at matmul as a ufunc, I discovered a few spots where the `out` kwarg was not handled properly in `einsum`. It seems `out` is rarely used in practice, as we apparently have no reported issues with it. Too bad, it is possibly a nice way to conserve memory. I also refactored one of my pre-BIDS pull requests, simplifying `NpyIter` deallocation, based on a last-minute review of the upcoming 1.15 release. 
+
+We now have four draft [NEPS](http://www.numpy.org/neps/) in the pipeline, it seems NumPy still has room to grow and develop. These NEPS touch on the major pain points in NumPy: indexing, random numbers, allowing downstream packages to replace the local-memory-based-backed storage mechanism, and extending generic ufuncs. Still in the works - extending the dtype mechanism, something I hope to work on in the coming months. 
+
 June 6, 2018
 ============
 
