@@ -2,6 +2,22 @@ Progress on NumPy
 =================
 I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
 
+June 27, 2018
+=============
+
+I have been staring at the code to reproduce the inner functions of `np.dot` as `np.matmul`. Internally, NumPy today uses `einsum` to implement matmul. When implementing `matmul` as a gufunc, it would seem to be more appropriate to reuse the `dot` functionality since `einsum` is more general, `dot` has a fixed signature that does not have to be reparsed for each call.
+
+`dot` actually calls `PyArray_MatrixProduct2` to do the work. That function quickly hands off the work to `cblas_matrixproduct` if possible (dtype is float, double or cfloat, cdouble and blas is available), and if not calculates the result itself. `PyArray_MatrixProduct2` and `cblas_matrixproduct share little code between them, here is a comparison:
+
+step | `PyArray_MatrixProduct2` | `cblas_matrixproduct`
+---|---|---
+ detect non-aligned or non-contiguous data | doesn't care  | uses `PyArray_NewCopy` if non-aligned or non-contiguous
+ create output array | use new_array_for_sum | refactored lines of code to new_array_for_sum in [PR #11432](https://github.com/numpy/numpy/pull/11432)
+logic to handle vector-matrix, matrix-matrix, scalar-matrix and visa-versa | uses `PyArray_IterAllButAxis` | `if`  blocks for each case
+ chooses function for sum-of-loops | uses `out->dtype->vdot` | `if` blocks for each of the level 2 BLAS cases, use out->dtype->vdot for vector/scalar (which will use level 1 BLAS dot functions)
+
+I then did some more work with the loops in the [matmul PR](https://github.com/numpy/numpy/pull/11133).
+
 June 21, 2018
 =============
 
