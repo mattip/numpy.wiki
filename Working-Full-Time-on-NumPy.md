@@ -2,6 +2,13 @@ Progress on NumPy
 =================
 I have been hired by the [BIDS](https://bids.berkeley.edu/) to work on NumPy full-time. Here I will document my work, what went well and also what didn't.
 
+Aug 6, 2018
+===========
+
+Whoops, over a month has gone by. The past month has been busy. July began with [SciPy 2018](https://scipy2018.scipy.org/ehome/index.php?eventid=299527). We presented a 5-minute [Numpy overview](https://docs.google.com/presentation/d/1Yd8Rea2HHQpsRa_M5-B_kHvQYwiMZcGPkeUy-DGDxm8/edit#slide=id.p) which I am turning into a [20 minute talk](https://github.com/BIDS-numpy/docs/blob/master/NumPyStatus.ipynb) for EuroScipy at the end of August. We also opened a BOF session, mainly disussing the NumPy roadmap, later when back at BIDS it was integrated with the [NEPS documents](http://www.numpy.org/neps). And we sprinted for two days. The most productive part of the conference for me was the opportunity to meet face-to-face with the core devs past and present. We were able to put together an impromptu [dtypes brainstorming session](https://github.com/numpy/numpy/wiki/Dtype-Brainstorming), which it seems will become the focus of my work.
+
+I took some time off at the end of the month as well. It seems the August doldrums have hit, some of the pull requests are languishing in the queue. On the other hand, 1.15 went out with not too much complaints for so many deep changes. Now I am trying to understand what must be done in creating a dtype, which is alot of reading.
+
 June 27, 2018
 =============
 
